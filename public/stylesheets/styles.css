@@ -1774,6 +1774,7 @@ br {
 .o-primary-btn--replicanti-galaxy-toggle {
   width: 22rem;
   font-size: 1.2rem;
+  white-space: pre-line;
 }
 
 .o-primary-btn--time-study-options {

@@ -14,6 +14,7 @@ export default {
       isAutoUnlocked: false,
       isAutoActive: false,
       isAutoEnabled: false,
+      hasOfflineAutobuyerPenalty: false,
       isDivideUnlocked: false,
       boughtGalaxies: 0,
       extraGalaxies: 0
@@ -37,7 +38,8 @@ export default {
     autobuyerTextDisplay() {
       const auto = this.isAutoActive;
       const disabled = !this.isAutoEnabled;
-      return `Auto Galaxy ${auto ? "ON" : "OFF"}${disabled ? " (disabled)" : ""}`;
+      const offlinePenaltyText = this.hasOfflineAutobuyerPenalty ? "\n(disabled while offline)" : "";
+      return `Auto Galaxy ${auto ? "ON" : "OFF"}${disabled ? " (disabled)" : ""}${offlinePenaltyText}`;
     },
   },
   methods: {
@@ -51,6 +53,7 @@ export default {
       this.isAutoUnlocked = auto.isUnlocked;
       this.isAutoActive = auto.isActive;
       this.isAutoEnabled = auto.isEnabled;
+      this.hasOfflineAutobuyerPenalty = TimeStudy(131).isBought && !Achievement(138).isUnlocked;
     },
     handleAutoToggle(value) {
       Autobuyer.replicantiGalaxy.isActive = value;

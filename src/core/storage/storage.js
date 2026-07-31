@@ -75,6 +75,7 @@ export const GameStorage = {
   lastCloudSave: Date.now(),
   offlineEnabled: undefined,
   offlineTicks: undefined,
+  isSimulatingOfflineProgress: false,
   lastUpdateOnLoad: 0,
   lastBackupTimes: [],
   oldBackupTimer: 0,
@@ -500,6 +501,7 @@ export const GameStorage = {
         diff = Enslaved.autoStoreRealTime(diff);
       }
       if (diff > 10000) {
+        this.isSimulatingOfflineProgress = true;
         // The third parameter is a `fast` parameter that we use to only
         // simulate at most 50 ticks if the player was offline for less
         // than 50 seconds.
@@ -534,6 +536,7 @@ export const GameStorage = {
   postLoadStuff() {
     // This is called from simulateTime, if that's called; otherwise, it gets called
     // manually above
+    this.isSimulatingOfflineProgress = false;
     GameIntervals.restart();
     GameStorage.ignoreBackupTimer = false;
     Enslaved.nextTickDiff = player.options.updateRate;

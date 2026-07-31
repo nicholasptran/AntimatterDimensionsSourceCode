@@ -448,6 +448,7 @@ export function gameLoop(passDiff, options = {}) {
   // simply letting it run through simulateTime seems to result in it using zero
   if (player.options.hibernationCatchup && passDiff === undefined && realDiff > 6e4) {
     GameIntervals.gameLoop.stop();
+    GameStorage.isSimulatingOfflineProgress = true;
     simulateTime(realDiff / 1000, true);
     realTimeMechanics(realDiff);
     return;
