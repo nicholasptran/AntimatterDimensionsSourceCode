@@ -318,7 +318,8 @@ export const normalTimeStudies = [
     requiresST: [132, 133],
     description: () => (Achievement(138).isUnlocked
       ? `You can get ${formatPercents(0.5)} more Replicanti Galaxies`
-      : `Automatic Replicanti Galaxies are disabled, but you can get ${formatPercents(0.5)} more`),
+      : "Automatic Replicanti Galaxies are disabled while offline, but you can get " +
+        `${formatPercents(0.5)} more of them`),
     effect: () => Math.floor(player.replicanti.boughtGalaxyCap / 2)
   },
   {
@@ -330,7 +331,7 @@ export const normalTimeStudies = [
     requiresST: [131, 133],
     description: () => (Pelle.isDoomed
       ? `Replicanti Galaxies are ${formatPercents(0.4)} stronger`
-      : `Replicanti Galaxies are ${formatPercents(0.4)} stronger and Replicanti are 
+      : `Replicanti Galaxies are ${formatPercents(0.4)} stronger and Replicanti are
         ${Perk.studyPassive.isBought ? formatX(3) : formatX(1.5, 1, 1)} faster`),
     effect: 0.4
   },
